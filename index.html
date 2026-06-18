@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    >
+
+    <title>Oso Jump</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="manifest" href="./manifest.json">
+        <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("./sw.js");
+        }
+        </script>
+</head>
+
+<body>
+
+    <main id="game">
+
+        <!-- FPS -->
+        <div id="fps">FPS: 0</div>
+
+        <!-- Controles en pantalla -->
+        <div id="controles">
+            <button class="btn-ctrl" id="btnLeft">◀</button>
+            <button class="btn-ctrl" id="btnJump">▲ SALTAR</button>
+            <button class="btn-ctrl" id="btnRight">▶</button>
+        </div>
+
+        <!-- Botón inicio -->
+        <button id="startBtn">INICIAR</button>
+
+        <!-- Pájaros decorativos -->
+        <img src="./assets/pajaro1.png" alt="pajaro 1" class="bird bird-1">
+        <img src="./assets/pajaro2.png" alt="pajaro 2" class="bird bird-2">
+        <img src="./assets/pajaro3.png" alt="pajaro 3" class="bird bird-3">
+
+        <!-- Bloque Sorpresa (Caso 2) -->
+        <div id="bloquesorpresa">?</div>
+
+        <!-- Ítem liberado por el bloque -->
+        <img id="item-liberado" src="" alt="" style="display:none;">
+
+        <!-- Personaje -->
+        <img src="./assets/dm.png" alt="Personaje" id="oso">
+
+        <!-- Piso -->
+        <div id="ground">
+            <div id="grass"></div>
+        </div>
+
+    </main>
+
+    <script src="./js/game.js"></script>
+
+    <!-- Botones táctiles de movimiento -->
+    <script>
+        document.getElementById("btnLeft").addEventListener("pointerdown",  () => { movingLeft = true; });
+        document.getElementById("btnLeft").addEventListener("pointerup",    () => { movingLeft = false; });
+        document.getElementById("btnLeft").addEventListener("pointerleave", () => { movingLeft = false; });
+
+        document.getElementById("btnRight").addEventListener("pointerdown",  () => { movingRight = true; });
+        document.getElementById("btnRight").addEventListener("pointerup",    () => { movingRight = false; });
+        document.getElementById("btnRight").addEventListener("pointerleave", () => { movingRight = false; });
+
+        document.getElementById("btnJump").addEventListener("pointerdown", () => startJump());
+        document.getElementById("btnJump").addEventListener("pointerup",   () => endJump());
+    </script>
+
+</body>
+
+</html>

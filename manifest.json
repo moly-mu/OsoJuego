@@ -1,0 +1,9 @@
+{
+  "name": "Oso Jump",
+  "short_name": "OsoJump",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "background_color": "#7EC8FF",
+  "theme_color": "#7EC8FF",
+  "icons": []
+}
